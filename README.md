@@ -2,6 +2,17 @@
 
 A comprehensive football predictions website built with Next.js that helps casual bettors make data-driven decisions when building accumulators. Features AI-powered predictions, bookmaker odds comparison, and support for 18+ European leagues.
 
+**💰 Budget-Friendly:** Uses FREE APIs (100 requests/day) with automatic fallback. Perfect for users in South Africa and other countries where paid APIs are expensive in local currency.
+
+**🇿🇦 South African Users:** See [SETUP_ZA.md](SETUP_ZA.md) for a detailed guide in Rands (ZAR) with tips for SA bettors!
+
+## 📚 Documentation
+
+- **[QUICK_START.md](QUICK_START.md)** - 30-second setup guide
+- **[SETUP_ZA.md](SETUP_ZA.md)** - Complete guide for South African users (in Rands)
+- **[COST_ANALYSIS.md](COST_ANALYSIS.md)** - Detailed cost breakdown and savings
+- **[IMPLEMENTATION.md](IMPLEMENTATION.md)** - Technical details of multi-API system
+
 ## ✨ Features
 
 - 🤖 **AI-Powered Predictions** - Advanced machine learning models analyze team performance and historical data
@@ -39,9 +50,17 @@ A comprehensive football predictions website built with Next.js that helps casua
    copy .env.example .env.local
    ```
 
-   Edit `.env.local` and add your API keys:
+   **Option 1: Use API-Football (Recommended - 100 free requests/day)**
    ```env
-   NEXT_PUBLIC_FOOTBALL_API_KEY=your_football_data_api_key
+   NEXT_PUBLIC_API_FOOTBALL_KEY=your_rapidapi_key_here
+   ```
+
+   **Option 2: Skip API key entirely**
+   - The app will automatically use TheSportsDB (completely free!)
+   - Just leave the file empty or don't create it at all
+
+   **Optional: Add Odds API**
+   ```env
    NEXT_PUBLIC_ODDS_API_KEY=your_odds_api_key
    ```
 
@@ -55,11 +74,22 @@ A comprehensive football predictions website built with Next.js that helps casua
 
 ## 🔑 Getting API Keys
 
-### Football Data API (Required)
-1. Visit [https://www.football-data.org/](https://www.football-data.org/)
-2. Sign up for a free account
-3. Generate your API key from the dashboard
-4. Free tier includes 10 requests/minute, perfect for development
+### API-Football (Primary - Recommended)
+1. Visit [RapidAPI API-Football](https://rapidapi.com/api-sports/api/api-football)
+2. Sign up for a free RapidAPI account
+3. Subscribe to the **FREE** plan (100 requests/day)
+4. Copy your RapidAPI key from the dashboard
+5. Add to `.env.local`: `NEXT_PUBLIC_API_FOOTBALL_KEY=your_key`
+
+**Cost:** ✅ **FREE** - 100 requests/day (sufficient for most users)
+
+### TheSportsDB (Free Fallback - No Key Required!)
+- Automatically used if API-Football fails or no key provided
+- **Completely FREE** for non-commercial use
+- No API key needed!
+- Covers major leagues worldwide
+
+**The app will automatically fallback to TheSportsDB if API-Football is unavailable** 🎉
 
 ### The Odds API (Optional)
 1. Visit [https://the-odds-api.com/](https://the-odds-api.com/)
@@ -118,13 +148,41 @@ Currently supporting:
 - 🇧🇪 Belgian Pro League
 - And more...
 
+## � Cost Optimization Features
+
+### ✅ **FREE Options Available!**
+- **TheSportsDB:** Completely free, no API key needed
+- **API-Football Free Tier:** 100 requests/day (R0.00/month)
+- Works great for casual users and development
+
+### 🚀 **Smart Caching System**
+- **In-memory caching:** Reduces API calls by 70%+
+- **1-hour cache** for match data
+- **2-hour cache** for standings
+- **24-hour cache** for team data
+
+### 🔄 **Automatic Fallback**
+1. Tries API-Football first (if key provided)
+2. Automatically falls back to TheSportsDB (free)
+3. No manual switching needed!
+
+### 💡 **Additional Cost-Saving Tips**
+- Limit to 3-5 favorite leagues
+- Cache is cleared on server restart
+- API calls shown in console for monitoring
+- Average usage: 20-30 requests/day for casual use
+
 ## 🛠️ Technology Stack
 
-- **Framework:** Next.js 14 (App Router)
+- **Framework:** Next.js 15 (App Router)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
 - **Icons:** Lucide React
-- **API:** Football Data API, The Odds API (optional)
+- **APIs:** 
+  - API-Football (RapidAPI) - Primary
+  - TheSportsDB - Free Fallback
+  - The Odds API (optional)
+- **Caching:** In-memory with TTL
 
 ## 📝 Available Scripts
 

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import MatchCard from '@/components/MatchCard';
 import LeagueSelector from '@/components/LeagueSelector';
+import ApiStatus from '@/components/ApiStatus';
 import { footballApi, predictionService, oddsService } from '@/lib/api';
 import { getUpcomingDateRange } from '@/lib/utils';
 import { Match, Prediction, Odds } from '@/types/football';
@@ -181,6 +182,9 @@ export default function PredictionsPage() {
           </div>
         </div>
       </main>
+
+      {/* API Status Indicator */}
+      <ApiStatus />
     </div>
   );
 }
